@@ -1,6 +1,6 @@
 {
   "name": "@lone-wolf-akela/dsh-pwsh-codepage-fix",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fixes the DSH pwsh tool's encoding defects: UTF-8 parser errors even when the command has a syntax error, [Console]::InputEncoding pinned to UTF-8, and ConstrainedLanguage-safe read-only mode.",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/plan.test.mjs test/behaviour.test.mjs"
@@ -47,7 +47,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-pwsh-sandbox": "^0.3.0-rc.1"
+    "@deepseek-ai/dsh-pwsh-sandbox": "^0.4.0-rc.1"
   },
   "keywords": [
     "dsh",

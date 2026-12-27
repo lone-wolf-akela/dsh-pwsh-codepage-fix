@@ -51,11 +51,11 @@ tool layer's escalation flow are inherited unchanged.
 ## Install
 
 ```text
-Requires DeepSeek Harness ^0.3.0-rc.1 (declared as engines.dsh).
+Requires DeepSeek Harness ^0.4.0-rc.1 (declared as engines.dsh).
 ```
 
 The bundle extends `@deepseek-ai/dsh-pwsh-sandbox` through the `argv(spec)` /
-`spawnSpec(spec, stdoutMaxBytes, signal, argv)` seams, which 0.3.0-rc.1 still
+`spawnSpec(spec, stdoutMaxBytes, signal, argv)` seams, which 0.4.0-rc.1 still
 provides unchanged, so only the declared version range moved.
 
 ```powershell

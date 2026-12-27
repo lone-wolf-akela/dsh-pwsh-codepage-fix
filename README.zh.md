@@ -18,6 +18,14 @@
 
 ## 安装
 
+```text
+要求 DeepSeek Harness ^0.4.0-rc.1（声明为 engines.dsh）。
+```
+
+本 bundle 通过 `@deepseek-ai/dsh-pwsh-sandbox` 的 `argv(spec)` /
+`spawnSpec(spec, stdoutMaxBytes, signal, argv)` 扩展点接入；0.4.0-rc.1 仍原样
+提供这两个扩展点，因此只调整了声明的版本范围。
+
 ```powershell
 plugin_manager install_bundle target "<本目录绝对路径>"
 ```
