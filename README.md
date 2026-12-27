@@ -51,26 +51,46 @@ tool layer's escalation flow are inherited unchanged.
 ## Install
 
 ```text
-Requires DeepSeek Harness ^0.4.0-rc.1 (declared as engines.dsh).
+Requires DeepSeek Harness ^0.4.0-rc.1 (declared as engines.dsh) on Windows.
 ```
 
-The bundle extends `@deepseek-ai/dsh-pwsh-sandbox` through the `argv(spec)` /
-`spawnSpec(spec, stdoutMaxBytes, signal, argv)` seams, which 0.4.0-rc.1 still
-provides unchanged, so only the declared version range moved.
+The package is distributed on npm as
+`@lone-wolf-akela/dsh-pwsh-codepage-fix`. Install it by its package name from
+the DSH **Settings → Plugins** page, or with `plugin_manager`:
 
 ```powershell
-plugin_manager install_bundle target "<path-to-this-directory>"
+plugin_manager install_bundle target "@lone-wolf-akela/dsh-pwsh-codepage-fix"
 ```
 
 or with the CLI:
 
 ```powershell
+dsh plugin --profile <profile> add "@lone-wolf-akela/dsh-pwsh-codepage-fix"
+```
+
+The installation records the dependency and adds the bundle to
+`dsh.profile.bundles` in the profile's `package.json`; `install_bundle` does
+that for you. Restart the Harness if the shell row does not reload live.
+
+If the profile already installs this bundle from GitHub, remove that copy in
+**Plugins** first: it has the same package name as the npm release.
+
+For local development, install this checkout instead:
+
+```powershell
+plugin_manager install_bundle target "<path-to-this-directory>"
+```
+
+or:
+
+```powershell
 dsh plugin --profile <profile> add "<path-to-this-directory>"
 ```
 
-The profile's `package.json` must list the bundle in `dsh.profile.bundles`;
-`install_bundle` does that. Restart the Harness if the shell row does not reload
-live.
+The GitHub repository is the source; npm is the install channel for DSH
+profiles. The bundle extends `@deepseek-ai/dsh-pwsh-sandbox` through the
+`argv(spec)` / `spawnSpec(spec, stdoutMaxBytes, signal, argv)` seams, which
+0.4.0-rc.1 still provides unchanged.
 
 ## Verify
 

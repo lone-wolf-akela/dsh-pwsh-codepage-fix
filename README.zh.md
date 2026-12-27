@@ -19,24 +19,44 @@
 ## 安装
 
 ```text
-要求 DeepSeek Harness ^0.4.0-rc.1（声明为 engines.dsh）。
+要求 DeepSeek Harness ^0.4.0-rc.1（声明为 engines.dsh），仅支持 Windows。
 ```
 
-本 bundle 通过 `@deepseek-ai/dsh-pwsh-sandbox` 的 `argv(spec)` /
-`spawnSpec(spec, stdoutMaxBytes, signal, argv)` 扩展点接入；0.4.0-rc.1 仍原样
-提供这两个扩展点，因此只调整了声明的版本范围。
+本包通过 npm 分发，包名为 `@lone-wolf-akela/dsh-pwsh-codepage-fix`。在 DSH
+的 **设置 → 插件** 页面按包名安装，或使用 `plugin_manager`：
 
 ```powershell
-plugin_manager install_bundle target "<本目录绝对路径>"
+plugin_manager install_bundle target "@lone-wolf-akela/dsh-pwsh-codepage-fix"
 ```
 
 或 CLI：
 
 ```powershell
+dsh plugin --profile <profile> add "@lone-wolf-akela/dsh-pwsh-codepage-fix"
+```
+
+安装会记录依赖，并把本包加入 profile `package.json` 的 `dsh.profile.bundles`；
+`install_bundle` 会自动完成这一步。如果 shell row 没有热重载，重启 Harness。
+
+如果 profile 里已经装过来自 GitHub 的本插件，请先在**设置 → 插件**里移除旧副本，
+再安装 npm 版本：两者的包名相同。
+
+本地开发可直接安装本目录：
+
+```powershell
+plugin_manager install_bundle target "<本目录绝对路径>"
+```
+
+或：
+
+```powershell
 dsh plugin --profile <profile> add "<本目录绝对路径>"
 ```
 
-`install_bundle` 会把本包写进 profile 的 `dsh.profile.bundles`。如果 shell row 没有热重载，重启 Harness。
+GitHub 仓库是源码来源；通过 DSH 安装插件时使用 npm 包名。本 bundle 通过
+`@deepseek-ai/dsh-pwsh-sandbox` 的 `argv(spec)` /
+`spawnSpec(spec, stdoutMaxBytes, signal, argv)` 扩展点接入；0.4.0-rc.1 仍原样
+提供这两个扩展点。
 
 ## 验证
 

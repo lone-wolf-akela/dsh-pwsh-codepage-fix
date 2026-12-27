@@ -21,6 +21,9 @@
     "./icon": "./icon.svg",
     "./package.json": "./package.json"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "lib",
     "cordis.patch.yml",
@@ -38,7 +41,8 @@
     "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
-    "test": "node --test test/plan.test.mjs test/behaviour.test.mjs"
+    "test": "node --test test/plan.test.mjs test/behaviour.test.mjs test/package.test.mjs",
+    "prepublishOnly": "npm test"
   },
   "dsh": {
     "bundle": {
